@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MATH QUEST - 数学基礎問題＆ポイントショップ</title>
+  <style>
+    :root {
+      --bg-main: #0b1120;
+      --bg-card: #111827;
+      --bg-elevated: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --gold: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.14);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.15);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --radius: 14px;
+    }
+
+    /* テーマカラーバリエーション */
+    body[data-theme="sunset"] {
+      --accent: #fb923c;
+      --accent-hover: #ea580c;
+      --accent-soft: rgba(251, 146, 60, 0.16);
+    }
+
+    body[data-theme="forest"] {
+      --accent: #34d399;
+      --accent-hover: #059669;
+      --accent-soft: rgba(52, 211, 153, 0.15);
+    }
+
+    body[data-theme="royal"] {
+      --accent: #c084fc;
+      --accent-hover: #9333ea;
+      --accent-soft: rgba(192, 132, 252, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Meiryo", sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .app {
+      max-width: 780px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* ヘッダー */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .point-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .nav-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* ボタン共通 */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06101d;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 8px 14px;
+      font-size: 0.88rem;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #1f1400;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    /* カード */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* スタート画面：ステータス概要 */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .stat-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    /* 単元選択 */
+    .unit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+      margin: 14px 0 20px;
+    }
+
+    .unit-btn {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-color);
+      padding: 12px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .unit-btn .unit-name {
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .unit-btn .unit-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .unit-btn.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .unit-btn.selected .unit-sub {
+      color: var(--text-main);
+      opacity: 0.85;
+    }
+
+    /* プレイ画面 */
+    .play-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .combo-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+
+    .question-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .question-prompt {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .math-expr {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      word-break: break-word;
+    }
+
+    /* 分数・累乗・積分などの自然な描画用 */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.15;
+      margin: 0 2px;
+      font-size: 0.88em;
+    }
+
+    .frac-top {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 4px 2px;
+    }
+
+    .frac-bot {
+      padding: 2px 4px 0;
+    }
+
+    .int-wrap {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+    }
+
+    .int-sign {
+      font-size: 1.65em;
+      line-height: 1;
+      margin-right: 2px;
+    }
+
+    .int-bounds {
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 0.65em;
+      line-height: 1.1;
+      margin-right: 4px;
+      height: 2.1em;
+    }
+
+    /* 4択ボタン */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 520px) {
+      .choices-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .choice-btn {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-color);
+      padding: 14px 12px;
+      font-size: 1.1rem;
+      min-height: 54px;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .choice-btn.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: #86efac;
+    }
+
+    .choice-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: #fca5a5;
+    }
+
+    /* ヒント・解説ボックス */
+    .hint-box {
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+      color: #fde68a;
+    }
+
+    .feedback-box {
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-elevated);
+    }
+
+    .feedback-box.is-correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .feedback-box.is-wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .feedback-explain {
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+
+    .play-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* ショップ画面 */
+    .shop-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .shop-tab {
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      padding: 8px 14px;
+      font-size: 0.88rem;
+    }
+
+    .shop-tab.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .shop-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .shop-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .shop-item-name {
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .shop-item-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .shop-item-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .price-tag {
+      font-weight: 800;
+      color: var(--gold);
+      font-size: 0.9rem;
+    }
+
+    /* リザルト画面 */
+    .review-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+
+    /* お祝いエフェクト */
+    .celebrate-banner {
+      display: none;
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: #1f1400;
+      font-weight: 800;
+      padding: 10px 20px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      z-index: 999;
+      font-size: 0.92rem;
+    }
+
+    .celebrate-banner.show {
+      display: block;
+      animation: popFade 1.4s ease forwards;
+    }
+
+    @keyframes popFade {
+      0% { opacity: 0; transform: translate(-50%, -8px) scale(0.95); }
+      18% { opacity: 1; transform: translate(-50%, 0) scale(1.03); }
+      80% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -6px) scale(0.98); }
+    }
+  </style>
+</head>
+<body data-theme="neon">
+  <div id="celebrateBanner" class="celebrate-banner">✨ 正解！+1 ポイント獲得 ✨</div>
+
+  <div class="app">
+    <!-- ヘッダー -->
+    <header class="topbar">
+      <div class="brand">
+        <span>MATH QUEST</span>
+        <span id="equippedTitleBadge" class="badge-title">称号なし</span>
+      </div>
+      <div class="topbar-right">
+        <div class="point-pill">
+          <span>★</span>
+          <span id="headerPoints">0</span>
+          <span>pt</span>
+        </div>
+        <div class="nav-group">
+          <button id="btnNavHome" class="btn-secondary" type="button">ホーム</button>
+          <button id="btnNavShop" class="btn-gold" type="button">ショップ</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- スタート画面 -->
+    <section id="screenHome" class="screen active">
+      <div class="card">
+        <h1>基礎問題を解いてポイントを貯めよう</h1>
+        <p class="muted">
+          1問正解するごとに <strong>+1 ポイント</strong> 獲得！貯めたポイントでテーマカラーや称号、計算メモなどをショップで交換できます。時間制限はありません。
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">所持ポイント</div>
+            <div class="stat-value" style="color: var(--gold);"><span id="homePoints">0</span> pt</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">累計正解数</div>
+            <div class="stat-value"><span id="homeTotalCorrect">0</span> 問</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">計算メモ所持</div>
+            <div class="stat-value"><span id="homeMemoCount">0</span> 個</div>
+          </div>
+        </div>
+
+        <h2>出題する単元を選択</h2>
+        <div id="unitGrid" class="unit-grid"></div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;">
+          <button id="btnStartGame" class="btn-primary" type="button">この単元でスタート</button>
+          <button id="btnResetData" class="btn-secondary" type="button">データ初期化</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- プレイ画面 -->
+    <section id="screenPlay" class="screen">
+      <div class="card">
+        <div class="play-meta">
+          <div>
+            <strong id="playUnitLabel">単元</strong> ／ 第 <span id="playQNum">1</span> 問
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span id="comboBadge" class="combo-badge">0 コンボ</span>
+            <span>今回の正解: <strong id="sessionCorrect">0</strong> 問</span>
+          </div>
+        </div>
+
+        <div class="question-box">
+          <div id="questionPrompt" class="question-prompt">問題文</div>
+          <div id="questionExpr" class="math-expr">式</div>
+        </div>
+
+        <div id="hintBox" class="hint-box" style="display: none;"></div>
+
+        <div id="choicesGrid" class="choices-grid"></div>
+
+        <div id="feedbackBox" class="feedback-box" style="display: none;">
+          <div id="feedbackTitle" class="feedback-title"></div>
+          <div id="feedbackExplain" class="feedback-explain"></div>
+          <button id="btnNextQuestion" class="btn-primary" type="button">次の問題へ →</button>
+        </div>
+
+        <div class="play-actions">
+          <button id="btnUseMemo" class="btn-secondary" type="button">
+            📝 計算メモを使う（残り <span id="playMemoCount">0</span> 個）
+          </button>
+          <button id="btnFinishSession" class="btn-secondary" type="button">
+            結果を見て終了
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ショップ画面 -->
+    <section id="screenShop" class="screen">
+      <div class="card">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;">
+          <div>
+            <h1 style="margin-bottom: 2px;">ポイントショップ</h1>
+            <p class="muted">正解して貯めたポイントでカスタマイズや便利アイテムを入手しましょう。</p>
+          </div>
+          <div class="point-pill">
+            <span>★</span>
+            <span id="shopPoints">0</span>
+            <span>pt</span>
+          </div>
+        </div>
+
+        <div class="shop-tabs">
+          <button class="shop-tab active" data-tab="themes" type="button">テーマカラー</button>
+          <button class="shop-tab" data-tab="titles" type="button">称号バッジ</button>
+          <button class="shop-tab" data-tab="items" type="button">お助け・演出</button>
+        </div>
+
+        <div id="shopList" class="shop-list"></div>
+      </div>
+    </section>
+
+    <!-- リザルト画面 -->
+    <section id="screenResult" class="screen">
+      <div class="card">
+        <h1>セッション結果</h1>
+        <p class="muted">お疲れさまでした！今回のプレイ記録です。</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">解答数</div>
+            <div class="stat-value"><span id="resAnswered">0</span> 問</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">正解数（獲得pt）</div>
+            <div class="stat-value" style="color: var(--gold);">+<span id="resCorrect">0</span> pt</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">正答率</div>
+            <div class="stat-value"><span id="resAccuracy">0</span>%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">最大コンボ</div>
+            <div class="stat-value"><span id="resMaxCombo">0</span></div>
+          </div>
+        </div>
+
+        <h2>間違えた問題の復習</h2>
+        <div id="reviewList"></div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px;">
+          <button id="btnPlayAgain" class="btn-primary" type="button">もう一度遊ぶ</button>
+          <button id="btnResultToShop" class="btn-gold" type="button">ショップへ行く</button>
+          <button id="btnResultToHome" class="btn-secondary" type="button">ホームへ戻る</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "math_quest_shop_v1";
+
+      const UNITS = [
+        { id: "mix", name: "全単元ミックス", sub: "いろんな基礎問題をランダム出題" },
+        { id: "linear", name: "1次方程式", sub: "ax + b = cx + d を解く" },
+        { id: "factor", name: "因数分解", sub: "x² + (a+b)x + ab の形" },
+        { id: "quadratic", name: "2次方程式", sub: "因数分解で解く2次方程式" },
+        { id: "vertex", name: "2次関数の頂点", sub: "y = (x - p)² + q の頂点座標" },
+        { id: "trig", name: "三角比", sub: "sin / cos / tan の基礎値" },
+        { id: "diff", name: "微分（数II）", sub: "xⁿ の導関数を求める" },
+        { id: "integ", name: "定積分（数II）", sub: "∫₀ᵃ kx dx の計算" }
+      ];
+
+      const SHOP_CATALOG = {
+        themes: [
+          { id: "neon", name: "ネオンブルー", desc: "クールで澄んだ標準ダークテーマ", price: 0 },
+          { id: "sunset", name: "サンセットオレンジ", desc: "あたたかくエネルギッシュな夕焼けカラー", price: 5 },
+          { id: "forest", name: "フォレストグリーン", desc: "目にやさしい落ち着いた森のグリーン", price: 5 },
+          { id: "royal", name: "ロイヤルパープル", desc: "気品あふれるバイオレットカラー", price: 10 }
+        ],
+        titles: [
+          { id: "none", name: "称号なし", desc: "バッジを表示しない", price: 0 },
+          { id: "sprout", name: "計算の芽", desc: "基礎固めを始めたチャレンジャー", price: 3 },
+          { id: "solver", name: "式変形マスター", desc: "式を自在に操る計算の使い手", price: 8 },
+          { id: "sage", name: "数学の探求者", desc: "コツコツ積み上げる努力の証", price: 15 },
+          { id: "overlord", name: "数学の覇者", desc: "圧倒的な演習量を誇る称号", price: 25 }
+        ],
+        items: [
+          { id: "memo", name: "計算メモ（1個）", desc: "プレイ中に解法のヒントを表示できる消費アイテム", price: 2, consumable: true },
+          { id: "celebrate", name: "お祝いバナー演出", desc: "正解したときに画面上部でお祝いバナーを表示", price: 6, toggleable: true }
+        ]
+      };
+
+      const defaultState = () => ({
+        points: 0,
+        totalCorrect: 0,
+        selectedUnit: "mix",
+        ownedThemes: ["neon"],
+        equippedTheme: "neon",
+        ownedTitles: ["none"],
+        equippedTitle: "none",
+        memoCount: 1,
+        hasCelebrate: false,
+        celebrateEnabled: true
+      });
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          return {
+            ...defaultState(),
+            ...parsed,
+            ownedThemes: Array.isArray(parsed.ownedThemes) && parsed.ownedThemes.length ? parsed.ownedThemes : ["neon"],
+            ownedTitles: Array.isArray(parsed.ownedTitles) && parsed.ownedTitles.length ? parsed.ownedTitles : ["none"]
+          };
+        } catch (_) {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {
+          // ストレージ制限環境でも続行
+        }
+      }
+
+      let state = loadState();
+      let activeShopTab = "themes";
+
+      let session = {
+        unit: "mix",
+        answered: 0,
+        correct: 0,
+        combo: 0,
+        maxCombo: 0,
+        currentQ: null,
+        hintUsed: false,
+        mistakes: []
+      };
+
+      // 乱数ユーティリティ
+      const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+      const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+      const shuffle = (arr) => {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      };
+
+      function fmtSigned(n) {
+        if (n === 0) return "";
+        return n > 0 ? ` + ${n}` : ` - ${Math.abs(n)}`;
+      }
+
+      function fmtPoly2(a, b, c) {
+        let s = a === 1 ? "x²" : a === -1 ? "-x²" : `${a}x²`;
+        if (b !== 0) {
+          const absB = Math.abs(b) === 1 ? "" : Math.abs(b);
+          s += b > 0 ? ` + ${absB}x` : ` - ${absB}x`;
+        }
+        if (c !== 0) {
+          s += c > 0 ? ` + ${c}` : ` - ${Math.abs(c)}`;
+        }
+        return s;
+      }
+
+      function makeChoices(correctText, distractorTexts) {
+        const uniqueDistractors = [];
+        for (const d of distractorTexts) {
+          if (d !== correctText && !uniqueDistractors.includes(d)) {
+            uniqueDistractors.push(d);
+          }
+          if (uniqueDistractors.length >= 3) break;
+        }
+        const fallbackPool = ["0", "1", "-1", "2", "-2", "3", "-3", "4", "6", "8", "12"];
+        for (const fb of fallbackPool) {
+          if (uniqueDistractors.length >= 3) break;
+          if (fb !== correctText && !uniqueDistractors.includes(fb)) {
+            uniqueDistractors.push(fb);
+          }
+        }
+        return shuffle([correctText, ...uniqueDistractors.slice(0, 3)]);
+      }
+
+      // 問題生成エンジン
+      function generateQuestion(unitId) {
+        const actualUnit = unitId === "mix"
+          ? pick(UNITS.filter((u) => u.id !== "mix")).id
+          : unitId;
+
+        if (actualUnit === "linear") {
+          const ans = randInt(-7, 7);
+          const a = randInt(3, 6);
+          const c = randInt(1, a - 1);
+          const b = randInt(-8, 8);
+          const d = (a - c) * ans + b;
+          const expr = `${a}x${fmtSigned(b)} = ${c}x${fmtSigned(d)}`;
+          const answer = `x = ${ans}`;
+          return {
+            unitName: "1次方程式",
+            prompt: "次の方程式を解いてください。",
+            exprHtml: expr,
+            answer,
+            choices: makeChoices(answer, [
+              `x = ${ans + 1}`,
+              `x = ${ans - 1}`,
+              `x = ${-ans}`,
+              `x = ${ans + 2}`
+            ]),
+            hint: "x の項を左辺に、数字の項を右辺に移項して整理しましょう。",
+            explain: `移項すると (${a} - ${c})x = ${d}${fmtSigned(-b)} より ${a - c}x = ${d - b} なので、${answer} です。`
+          };
+        }
+
+        if (actualUnit === "factor") {
+          let r1 = randInt(-6, 6);
+          let r2 = randInt(-6, 6);
+          if (r1 === 0) r1 = 2;
+          if (r2 === 0) r2 = -3;
+          const b = r1 + r2;
+          const c = r1 * r2;
+          const f1 = r1 > 0 ? `(x + ${r1})` : `(x - ${Math.abs(r1)})`;
+          const f2 = r2 > 0 ? `(x + ${r2})` : `(x - ${Math.abs(r2)})`;
+          const answer = r1 === r2 ? `${f1}²` : `${f1}${f2}`;
+          const altAnswer = r1 === r2 ? `${f1}${f2}` : `${f2}${f1}`;
+          return {
+            unitName: "因数分解",
+            prompt: "次の式を因数分解してください。",
+            exprHtml: fmtPoly2(1, b, c),
+            answer,
+            choices: makeChoices(answer, [
+              altAnswer,
+              `(x ${r1 >= 0 ? "-" : "+"} ${Math.abs(r1)})(x ${r2 >= 0 ? "-" : "+"} ${Math.abs(r2)})`,
+              `(x + ${Math.abs(r1)})(x + ${Math.abs(r2)})`,
+              `(x - ${Math.abs(r1)})(x - ${Math.abs(r2)})`
+            ]),
+            hint: `かけて ${c}、足して ${b} になる2つの整数を探しましょう。`,
+            explain: `足して ${b}、かけて ${c} になる数は ${r1} と ${r2} なので、${answer} となります。`
+          };
+        }
+
+        if (actualUnit === "quadratic") {
+          let r1 = randInt(-5, 5);
+          let r2 = randInt(-5, 5);
+          while (r1 === r2) {
+            r2 = randInt(-5, 5);
+          }
+          const b = -(r1 + r2);
+          const c = r1 * r2;
+          const sorted = [r1, r2].sort((x, y) => x - y);
+          const answer = `x = ${sorted[0]}, ${sorted[1]}`;
+          return {
+            unitName: "2次方程式",
+            prompt: "次の2次方程式を解いてください。",
+            exprHtml: `${fmtPoly2(1, b, c)} = 0`,
+            answer,
+            choices: makeChoices(answer, [
+              `x = ${-sorted[0]}, ${-sorted[1]}`,
+              `x = ${sorted[0] + 1}, ${sorted[1]}`,
+              `x = ${sorted[0]}, ${sorted[1] - 1}`,
+              `x = ${sorted[0] * sorted[1]}`
+            ]),
+            hint: "左辺を因数分解して、AB = 0 なら A = 0 または B = 0 を使います。",
+            explain: `(x ${r1 >= 0 ? "-" : "+"} ${Math.abs(r1)})(x ${r2 >= 0 ? "-" : "+"} ${Math.abs(r2)}) = 0 より、${answer} です。`
+          };
+        }
+
+        if (actualUnit === "vertex") {
+          const p = randInt(-5, 5);
+          const q = randInt(-6, 6);
+          const pPart = p === 0 ? "x²" : p > 0 ? `(x - ${p})²` : `(x + ${Math.abs(p)})²`;
+          const qPart = q === 0 ? "" : q > 0 ? ` + ${q}` : ` - ${Math.abs(q)}`;
+          const answer = `(${p}, ${q})`;
+          return {
+            unitName: "2次関数の頂点",
+            prompt: "次の2次関数の頂点の座標を求めてください。",
+            exprHtml: `y = ${pPart}${qPart}`,
+            answer,
+            choices: makeChoices(answer, [
+              `(${-p}, ${q})`,
+              `(${p}, ${-q})`,
+              `(${-p}, ${-q})`,
+              `(${q}, ${p})`
+            ]),
+            hint: "y = a(x - p)² + q の頂点は (p, q) です。x の符号に注意！",
+            explain: `y = a(x - p)² + q の形なので、頂点は (${p}, ${q}) です。`
+          };
+        }
+
+        if (actualUnit === "trig") {
+          const bank = [
+            {
+              expr: "sin 30°",
+              ans: '<span class="frac"><span class="frac-top">1</span><span class="frac-bot">2</span></span>',
+              plainAns: "1/2",
+              d: [
+                '<span class="frac"><span class="frac-top">√3</span><span class="frac-bot">2</span></span>',
+                '<span class="frac"><span class="frac-top">1</span><span class="frac-bot">√2</span></span>',
+                "1"
+              ],
+              hint: "30°, 60°, 90° の直角三角形の辺の比は 1 : 2 : √3 です。",
+              explain: "sin 30° = 1/2 です。"
+            },
+            {
+              expr: "cos 60°",
+              ans: '<span class="frac"><span class="frac-top">1</span><span class="frac-bot">2</span></span>',
+              plainAns: "1/2",
+              d: [
+                '<span class="frac"><span class="frac-top">√3</span><span class="frac-bot">2</span></span>',
+                '<span class="frac"><span class="frac-top">1</span><span class="frac-bot">√2</span></span>',
+                "0"
+              ],
+              hint: "cos 60° は sin 30° と同じ値になります。",
+              explain: "cos 60° = 1/2 です。"
+            },
+            {
+              expr: "sin 45°",
+              ans: '<span class="frac"><span class="frac-top">1</span><span class="frac-bot">√2</span></span>',
+              plainAns: "1/√2",
+              d: [
+                '<span class="frac"><span class="frac-top">1</span><span class="frac-bot">2</span></span>',
+                '<span class="frac"><span class="frac-top">√3</span><span class="frac-bot">2</span></span>',
+                "√2"
+              ],
+              hint: "45°, 45°, 90° の直角二等辺三角形の辺の比は 1 : 1 : √2 です。",
+              explain: "sin 45° = 1/√2（有理化して √2/2）です。"
+            },
+            {
+              expr: "tan 45°",
+              ans: "1",
+              plainAns: "1",
+              d: ["0", "√3", '<span class="frac"><span class="frac-top">1</span><span class="frac-bot">√3</span></span>'],
+              hint: "45° の直角二等辺三角形では、底辺と高さが等しくなります。",
+              explain: "tan 45° = 1/1 = 1 です。"
+            },
+            {
+              expr: "tan 60°",
+              ans: "√3",
+              plainAns: "√3",
+              d: ['<span class="frac"><span class="frac-top">1</span><span class="frac-bot">√3</span></span>', "1", "2"],
+              hint: "tan 60° = (高さ) ÷ (底辺) = √3 ÷ 1 です。",
+              explain: "tan 60° = √3 です。"
+            }
+          ];
+          const item = pick(bank);
+          return {
+            unitName: "三角比",
+            prompt: "次の三角比の値を求めてください。",
+            exprHtml: item.expr,
+            answer: item.ans,
+            plainAnswer: item.plainAns,
+            choices: makeChoices(item.ans, item.d),
+            hint: item.hint,
+            explain: item.explain
+          };
+        }
+
+        if (actualUnit === "diff") {
+          const n = randInt(2, 4);
+          const coef = randInt(2, 5);
+          const b = randInt(-6, 6);
+          const expr = `f(x) = ${coef}x<sup>${n}</sup>${fmtSigned(b)}x`;
+          const newCoef = coef * n;
+          const newPow = n - 1;
+          const powStr = newPow === 1 ? "x" : `x<sup>${newPow}</sup>`;
+          const answer = `f '(x) = ${newCoef}${powStr}${fmtSigned(b)}`;
+          return {
+            unitName: "微分（数II）",
+            prompt: "次の関数を微分してください。",
+            exprHtml: expr,
+            answer,
+            choices: makeChoices(answer, [
+              `f '(x) = ${coef}${powStr}${fmtSigned(b)}`,
+              `f '(x) = ${newCoef}${powStr}`,
+              `f '(x) = ${newCoef}x<sup>${n}</sup>${fmtSigned(b)}`,
+              `f '(x) = ${coef * (n + 1)}${powStr}${fmtSigned(b)}`
+            ]),
+            hint: "(xⁿ)' = nxⁿ⁻¹ と (kx)' = k を使います。",
+            explain: `${coef}×${n}x<sup>${n - 1}</sup> と (${b}x)' = ${b} を合わせて ${answer} です。`
+          };
+        }
+
+        // integ: ∫₀ᵃ 3x² dx
+        const a = randInt(1, 3);
+        const ansVal = a ** 3;
+        const exprHtml = `<span class="int-wrap"><span class="int-sign">∫</span><span class="int-bounds"><span>${a}</span><span>0</span></span></span> 3x² dx`;
+        const answer = `${ansVal}`;
+        return {
+          unitName: "定積分（数II）",
+          prompt: "次の定積分を計算してください。",
+          exprHtml,
+          answer,
+          choices: makeChoices(answer, [
+            `${ansVal + 3}`,
+            `${Math.max(1, ansVal - 2)}`,
+            `${a ** 2}`,
+            `${ansVal * 2}`
+          ]),
+          hint: "3x² を積分すると x³ になります。x = a を代入して求めましょう。",
+          explain: `[x³]₀<sup>${a}</sup> = ${a}³ - 0³ = ${ansVal} です。`
+        };
+      }
+
+      // 画面切り替え
+      function showScreen(name) {
+        document.querySelectorAll(".screen").forEach((el) => el.classList.remove("active"));
+        const target = document.getElementById(name);
+        if (target) target.classList.add("active");
+        renderAll();
+      }
+
+      function getTitleName(id) {
+        const found = SHOP_CATALOG.titles.find((t) => t.id === id);
+        return found ? found.name : "称号なし";
+      }
+
+      function renderAll() {
+        document.body.setAttribute("data-theme", state.equippedTheme || "neon");
+
+        document.getElementById("headerPoints").textContent = state.points;
+        document.getElementById("homePoints").textContent = state.points;
+        document.getElementById("shopPoints").textContent = state.points;
+        document.getElementById("homeTotalCorrect").textContent = state.totalCorrect;
+        document.getElementById("homeMemoCount").textContent = state.memoCount;
+        document.getElementById("playMemoCount").textContent = state.memoCount;
+
+        const titleBadge = document.getElementById("equippedTitleBadge");
+        const titleName = getTitleName(state.equippedTitle);
+        titleBadge.textContent = state.equippedTitle === "none" ? "称号：なし" : `称号：${titleName}`;
+
+        renderUnits();
+        renderShop();
+      }
+
+      function renderUnits() {
+        const grid = document.getElementById("unitGrid");
+        grid.innerHTML = "";
+        UNITS.forEach((u) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `unit-btn ${state.selectedUnit === u.id ? "selected" : ""}`;
+          btn.innerHTML = `<span class="unit-name">${u.name}</span><span class="unit-sub">${u.sub}</span>`;
+          btn.addEventListener("click", () => {
+            state.selectedUnit = u.id;
+            saveState();
+            renderUnits();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function renderShop() {
+        document.querySelectorAll(".shop-tab").forEach((tab) => {
+          tab.classList.toggle("active", tab.dataset.tab === activeShopTab);
+        });
+
+        const list = document.getElementById("shopList");
+        list.innerHTML = "";
+        const items = SHOP_CATALOG[activeShopTab] || [];
+
+        items.forEach((item) => {
+          const box = document.createElement("div");
+          box.className = "shop-item";
+
+          let actionHtml = "";
+          if (activeShopTab === "themes") {
+            const owned = state.ownedThemes.includes(item.id);
+            const equipped = state.equippedTheme === item.id;
+            if (equipped) {
+              actionHtml = `<button class="btn-secondary" type="button" disabled>使用中</button>`;
+            } else if (owned) {
+              actionHtml = `<button class="btn-primary" type="button" data-action="equip-theme" data-id="${item.id}">切り替える</button>`;
+            } else {
+              actionHtml = `<button class="btn-gold" type="button" data-action="buy-theme" data-id="${item.id}" ${state.points < item.price ? "disabled" : ""}>購入する</button>`;
+            }
+          } else if (activeShopTab === "titles") {
+            const owned = state.ownedTitles.includes(item.id);
+            const equipped = state.equippedTitle === item.id;
+            if (equipped) {
+              actionHtml = `<button class="btn-secondary" type="button" disabled>装備中</button>`;
+            } else if (owned) {
+              actionHtml = `<button class="btn-primary" type="button" data-action="equip-title" data-id="${item.id}">装備する</button>`;
+            } else {
+              actionHtml = `<button class="btn-gold" type="button" data-action="buy-title" data-id="${item.id}" ${state.points < item.price ? "disabled" : ""}>購入する</button>`;
+            }
+          } else {
+            if (item.id === "memo") {
+              actionHtml = `<button class="btn-gold" type="button" data-action="buy-memo" ${state.points < item.price ? "disabled" : ""}>購入（所持:${state.memoCount}）</button>`;
+            } else if (item.id === "celebrate") {
+              if (!state.hasCelebrate) {
+                actionHtml = `<button class="btn-gold" type="button" data-action="buy-celebrate" ${state.points < item.price ? "disabled" : ""}>購入する</button>`;
+              } else {
+                const label = state.celebrateEnabled ? "ON（クリックでOFF）" : "OFF（クリックでON）";
+                actionHtml = `<button class="btn-secondary" type="button" data-action="toggle-celebrate">${label}</button>`;
+              }
+            }
+          }
+
+          box.innerHTML = `
+            <div>
+              <div class="shop-item-name">${item.name}</div>
+              <div class="shop-item-desc">${item.desc}</div>
+            </div>
+            <div class="shop-item-footer">
+              <span class="price-tag">${item.price === 0 ? "無料" : `${item.price} pt`}</span>
+              ${actionHtml}
+            </div>
+          `;
+          list.appendChild(box);
+        });
+      }
+
+      // ショップ操作
+      document.getElementById("shopList").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+
+        if (action === "buy-theme") {
+          const item = SHOP_CATALOG.themes.find((t) => t.id === id);
+          if (!item || state.points < item.price) return;
+          state.points -= item.price;
+          if (!state.ownedThemes.includes(id)) state.ownedThemes.push(id);
+          state.equippedTheme = id;
+        } else if (action === "equip-theme") {
+          if (state.ownedThemes.includes(id)) state.equippedTheme = id;
+        } else if (action === "buy-title") {
+          const item = SHOP_CATALOG.titles.find((t) => t.id === id);
+          if (!item || state.points < item.price) return;
+          state.points -= item.price;
+          if (!state.ownedTitles.includes(id)) state.ownedTitles.push(id);
+          state.equippedTitle = id;
+        } else if (action === "equip-title") {
+          if (state.ownedTitles.includes(id)) state.equippedTitle = id;
+        } else if (action === "buy-memo") {
+          const item = SHOP_CATALOG.items.find((i) => i.id === "memo");
+          if (!item || state.points < item.price) return;
+          state.points -= item.price;
+          state.memoCount += 1;
+        } else if (action === "buy-celebrate") {
+          const item = SHOP_CATALOG.items.find((i) => i.id === "celebrate");
+          if (!item || state.points < item.price) return;
+          state.points -= item.price;
+          state.hasCelebrate = true;
+          state.celebrateEnabled = true;
+        } else if (action === "toggle-celebrate") {
+          state.celebrateEnabled = !state.celebrateEnabled;
+        }
+
+        saveState();
+        renderAll();
+      });
+
+      document.querySelectorAll(".shop-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          activeShopTab = tab.dataset.tab;
+          renderShop();
+        });
+      });
+
+      // セッション開始・出題
+      function startSession(unitId) {
+        session = {
+          unit: unitId,
+          answered: 0,
+          correct: 0,
+          combo: 0,
+          maxCombo: 0,
+          currentQ: null,
+          hintUsed: false,
+          mistakes: []
+        };
+        showScreen("screenPlay");
+        loadNextQuestion();
+      }
+
+      function loadNextQuestion() {
+        const q = generateQuestion(session.unit);
+        session.currentQ = q;
+        session.hintUsed = false;
+
+        document.getElementById("playUnitLabel").textContent = q.unitName;
+        document.getElementById("playQNum").textContent = session.answered + 1;
+        document.getElementById("comboBadge").textContent = `${session.combo} コンボ`;
+        document.getElementById("sessionCorrect").textContent = session.correct;
+        document.getElementById("questionPrompt").textContent = q.prompt;
+        document.getElementById("questionExpr").innerHTML = q.exprHtml;
+
+        const hintBox = document.getElementById("hintBox");
+        hintBox.style.display = "none";
+        hintBox.textContent = "";
+
+        const feedbackBox = document.getElementById("feedbackBox");
+        feedbackBox.style.display = "none";
+        feedbackBox.className = "feedback-box";
+
+        document.getElementById("btnUseMemo").disabled = state.memoCount <= 0;
+
+        const grid = document.getElementById("choicesGrid");
+        grid.innerHTML = "";
+        q.choices.forEach((choiceHtml) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-btn";
+          btn.innerHTML = choiceHtml;
+          btn.addEventListener("click", () => handleAnswer(choiceHtml, btn));
+          grid.appendChild(btn);
+        });
+      }
+
+      function showCelebrateBanner() {
+        if (!state.hasCelebrate || !state.celebrateEnabled) return;
+        const banner = document.getElementById("celebrateBanner");
+        banner.classList.remove("show");
+        void banner.offsetWidth;
+        banner.classList.add("show");
+      }
+
+      function handleAnswer(selectedHtml, clickedBtn) {
+        const q = session.currentQ;
+        if (!q) return;
+
+        const allChoiceBtns = document.querySelectorAll(".choice-btn");
+        allChoiceBtns.forEach((b) => {
+          b.disabled = true;
+          if (b.innerHTML === q.answer) {
+            b.classList.add("correct");
+          }
+        });
+        document.getElementById("btnUseMemo").disabled = true;
+
+        session.answered += 1;
+        const isCorrect = selectedHtml === q.answer;
+        const feedbackBox = document.getElementById("feedbackBox");
+        const titleEl = document.getElementById("feedbackTitle");
+        const explainEl = document.getElementById("feedbackExplain");
+
+        feedbackBox.style.display = "block";
+
+        if (isCorrect) {
+          session.correct += 1;
+          session.combo += 1;
+          if (session.combo > session.maxCombo) session.maxCombo = session.combo;
+
+          state.points += 1;
+          state.totalCorrect += 1;
+          saveState();
+
+          feedbackBox.classList.add("is-correct");
+          titleEl.textContent = "正解！ +1 ポイント獲得";
+          explainEl.innerHTML = q.explain;
+          showCelebrateBanner();
+        } else {
+          session.combo = 0;
+          if (clickedBtn) clickedBtn.classList.add("wrong");
+          feedbackBox.classList.add("is-wrong");
+          titleEl.textContent = "残念、不正解";
+          explainEl.innerHTML = `正解は <strong>${q.answer}</strong> です。<br>${q.explain}`;
+          session.mistakes.push({
+            unitName: q.unitName,
+            exprHtml: q.exprHtml,
+            answerHtml: q.answer,
+            explainHtml: q.explain
+          });
+        }
+
+        document.getElementById("comboBadge").textContent = `${session.combo} コンボ`;
+        document.getElementById("sessionCorrect").textContent = session.correct;
+        document.getElementById("headerPoints").textContent = state.points;
+      }
+
+      function finishSession() {
+        document.getElementById("resAnswered").textContent = session.answered;
+        document.getElementById("resCorrect").textContent = session.correct;
+        const acc = session.answered > 0 ? Math.round((session.correct / session.answered) * 100) : 0;
+        document.getElementById("resAccuracy").textContent = acc;
+        document.getElementById("resMaxCombo").textContent = session.maxCombo;
+
+        const reviewList = document.getElementById("reviewList");
+        reviewList.innerHTML = "";
+        if (session.mistakes.length === 0) {
+          reviewList.innerHTML = `<p class="muted">間違えた問題はありませんでした！素晴らしいです。</p>`;
+        } else {
+          session.mistakes.forEach((m, idx) => {
+            const div = document.createElement("div");
+            div.className = "review-item";
+            div.innerHTML = `
+              <div><strong>${idx + 1}. [${m.unitName}]</strong> <span>${m.exprHtml}</span></div>
+              <div style="margin-top: 4px;">答え：<strong>${m.answerHtml}</strong></div>
+              <div class="muted" style="margin-top: 2px;">${m.explainHtml}</div>
+            `;
+            reviewList.appendChild(div);
+          });
+        }
+
+        showScreen("screenResult");
+      }
+
+      // イベント登録
+      document.getElementById("btnNavHome").addEventListener("click", () => showScreen("screenHome"));
+      document.getElementById("btnNavShop").addEventListener("click", () => showScreen("screenShop"));
+      document.getElementById("btnStartGame").addEventListener("click", () => startSession(state.selectedUnit));
+
+      document.getElementById("btnUseMemo").addEventListener("click", () => {
+        if (state.memoCount <= 0 || session.hintUsed || !session.currentQ) return;
+        state.memoCount -= 1;
+        session.hintUsed = true;
+        saveState();
+        const hintBox = document.getElementById("hintBox");
+        hintBox.style.display = "block";
+        hintBox.textContent = `💡 ヒント：${session.currentQ.hint}`;
+        renderAll();
+        document.getElementById("btnUseMemo").disabled = true;
+      });
+
+      document.getElementById("btnNextQuestion").addEventListener("click", loadNextQuestion);
+      document.getElementById("btnFinishSession").addEventListener("click", finishSession);
+      document.getElementById("btnPlayAgain").addEventListener("click", () => startSession(session.unit));
+      document.getElementById("btnResultToShop").addEventListener("click", () => showScreen("screenShop"));
+      document.getElementById("btnResultToHome").addEventListener("click", () => showScreen("screenHome"));
+
+      document.getElementById("btnResetData").addEventListener("click", () => {
+        if (!confirm("ポイントや購入済みアイテムなどのデータを初期化しますか？")) return;
+        state = defaultState();
+        saveState();
+        renderAll();
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
